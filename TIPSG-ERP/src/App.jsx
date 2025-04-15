@@ -1,14 +1,42 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
-import Dashboard from './Component/Dashboard'
+import Login from './Component/Login/Login'
+import logo from '../public/images-removebg-preview (1).png'
+
 function App() {
+  const [loading, setLoading] = useState(true);
 
+  useEffect(() => {
+    // Simulating site load time
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 500);
 
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Show loader while loading
+  if (loading) {
+    return (
+      <div className="h-screen w-screen flex items-center justify-center bg-black text-white">
+        <div className="relative flex  justify-center items-center">
+          <div className="absolute animate-spin rounded-full h-32 w-32 border-t-4 border-b-4 border-blue-500"></div>
+          <img
+            src={logo}
+            alt="Loading"
+            className="rounded-full h-28 w-28"
+          />
+        </div>
+      </div>
+);
+  }
   return (
     <>
   <BrowserRouter>
   <Routes>
-    <Route path='/' element={<Dashboard/>}/>
+  
+    <Route path='/' element={<Login/>}/>
   </Routes>
   </BrowserRouter>
     </>
