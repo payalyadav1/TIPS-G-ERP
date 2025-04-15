@@ -3,7 +3,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
 import Login from './Component/Login/Login'
 import logo from '../public/images-removebg-preview (1).png'
-
+import { Sidebar } from './components/ui/sidebar'
+import Header from './Component/Header/Header'
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -37,6 +38,9 @@ function App() {
   <Routes>
   
     <Route path='/' element={<Login/>}/>
+   
+    {/* <Route path='/side' element={<Sidebar/>}/> */}
+    <Route path='/header' element={<Header/>}/>
   </Routes>
   </BrowserRouter>
     </>
