@@ -9,6 +9,8 @@ import Page from './Component/Header/Page';
 import Courses from './Component/Courses/Courses';
 import Invoice_list from './Component/Invoice_work/Invoice_list';
 import CourseCreate from './Component/Courses/CourseCreate';
+import { ThemeProvider } from './components/ui/Theme-provider';
+import Create_invoice from './Component/Invoice_work/Create_invoice';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -34,7 +36,7 @@ function App() {
           />
         </div>
       </div>
-);
+    );
   }
   return (
     <>
@@ -48,6 +50,20 @@ function App() {
     <Route path='/Invoice' element={<Invoice_list/>}/>
   </Routes>
   </BrowserRouter>
+      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+
+        <BrowserRouter>
+          <Routes>
+            <Route path='/' element={<Login />} />
+            {/* <Route path='/side' element={<Sidebar/>}/> */}
+            <Route path='/page' element={<Page />} />
+            <Route path='/Courses' element={<Courses />} />
+            <Route path='/Invoice' element={<Invoice_list />} />
+            <Route path='/Create_Invoice' element={<Create_invoice />} />
+
+          </Routes>
+        </BrowserRouter>
+      </ThemeProvider>
     </>
   )
 }

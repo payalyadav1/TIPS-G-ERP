@@ -23,6 +23,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "../../components/ui/select"
+import { NavLink, useNavigate } from 'react-router-dom';
 const Invoice_list = () => {
     const [startDate, setStartDate] = useState();
     const [endDate, setEndDate] = useState();
@@ -37,7 +38,7 @@ const Invoice_list = () => {
         setSelectedCenter("");
 
     }
-
+    const navigate = useNavigate
     return (
         <div>
             <SidebarProvider style={{ "--sidebar-width": "15rem" }}>
@@ -166,13 +167,14 @@ const Invoice_list = () => {
                                 </Select>
 
                                 <Button className="w-full sm:w-auto bg-[#DE6845] hover:bg-[#C24E2E] text-white shadow-md transition">
-                                    Search Center
+                                    Export To Excel
                                 </Button>
 
-                                <Button className="w-full sm:w-auto bg-[#DE6845] hover:bg-[#C24E2E] text-white shadow-md transition">
-                                    Search Center
-                                </Button>
+                                <NavLink to="/Create_Invoice"><Button className="w-full sm:w-auto bg-[#DE6845] hover:bg-[#C24E2E] text-white shadow-md transition">
+                                    Create Invoice
+                                </Button> </NavLink>
                             </div>
+
 
                         </div>
                     </main>

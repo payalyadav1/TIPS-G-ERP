@@ -163,7 +163,7 @@ const data = {
 }
 
 export function AppSidebar({ ...props }) {
-    const { isOpen, toggleSidebar } = useSidebar();
+    const { toggleSidebar } = useSidebar();
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>

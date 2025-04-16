@@ -49,13 +49,13 @@ const Courses = () => {
     const navigate = useNavigate()
     const [DeleteCourse, setDelete] = useState(false)
 
-    const handlePrev = () => {
-        if (currentPage > 1) setCurrentPage(currentPage - 1);
-    };
+    // const handlePrev = () => {
+    //     if (currentPage > 1) setCurrentPage(currentPage - 1);
+    // };
 
-    const handleNext = () => {
-        if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-    };
+    // const handleNext = () => {
+    //     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    // };
 
     
     return (
