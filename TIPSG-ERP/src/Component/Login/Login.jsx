@@ -12,6 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "../../components/ui/card";
 import "animate.css";
+import { Navigate, useNavigate } from 'react-router-dom';
 
 
 const FormSchema = z.object({
@@ -24,6 +25,7 @@ const FormSchema = z.object({
 
 const Login = () => {
     const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate()
     const form = useForm({
         resolver: zodResolver(FormSchema),
         defaultValues: {
@@ -43,14 +45,14 @@ const Login = () => {
             {/* Left Section */}
             <div className="bg-gradient-to-b from-blue-600 to-blue-400 text-white flex flex-col items-center justify-center p-10 relative">
                 <div className="text-center">
-                    <h2 className="text-5xl font-medium animate__animated animate__zoomInLeft animate__delay-1s animate__duration-1s">
+                    <h2 className="text-5xl font-medium animate__animated animate__zoomInLeft animate__delay-0.1s animate__duration-1s">
                         Welcome to
                     </h2>
-                    <h1 className="text-3xl font-bold mt-2 mb-4 animate__animated animate__zoomInLeft animate__delay-1s animate__duration-1s">
+                    <h1 className="text-3xl font-bold mt-2 mb-4 animate__animated animate__zoomInLeft animate__delay-0.1s animate__duration-1s">
                         TIPS-G ERP
                     </h1>
 
-                    <p className="text-sm text-white/80 max-w-xs animate__animated animate__zoomInLeft animate__delay-1s animate__duration-1s">
+                    <p className="text-sm text-white/80 max-w-xs animate__animated animate__zoomInLeft animate__delay-0.1s animate__duration-1s">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
                     </p>
                 </div>
@@ -147,6 +149,7 @@ const Login = () => {
 
                                     {/* Submit Button */}
                                     <Button
+                                    onClick={()=>navigate('/Course-List')}
                                         className="w-full bg-gradient-to-r from-blue-500 to-blue-700 text-white py-3 sm:py-4 rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all duration-300 shadow-xl text-lg sm:text-xl font-bold"
                                         type="submit"
                                     >

@@ -2,21 +2,24 @@
 
 import * as React from "react"
 import {
-  AudioWaveform,
   BookOpen,
+  BookOpenCheck,
   Bot,
-  Command,
-  Frame,
+  CalendarClock,
+  FileText,
   GalleryVerticalEnd,
-  Map,
-  PieChart,
+  GraduationCap,
+  LayoutDashboard,
+  MessageCircleQuestion,
+  Network,
   Settings2,
   SquareTerminal,
-  X,
+  UserPlus,
+  Users,
+ 
 } from "lucide-react"
 
 import { NavMain } from "./nav-main"
-import { NavProjects } from "./nav-projects"
 import { NavUser } from "./nav-user"
 import { TeamSwitcher } from "./team-switcher"
 import {
@@ -37,148 +40,82 @@ const data = {
   },
   teams: [
     {
-      name: "Acme Inc",
+      name: "TIPS-G ERP",
+      url: "/dashboard",
       logo: GalleryVerticalEnd,
-      plan: "Enterprise",
-    },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
-    },
+    }
   ],
   navMain: [
     {
-      title: "Inquiries Dashboard",
-      url: "#",
-      icon: SquareTerminal,
+      title: "Students",
+      url: "/Students",
       isActive: true,
+      icon: GraduationCap, // something education-themed
       items: [
         {
+          title: "Admission",
+          icon: UserPlus,
+          url: "/Admission",
+        },
+        {
+          title: "Invoice-List",
+          icon: FileText,
+          url: "/Invoice-List",
+        },
+        {
+          title: "Payment Schedule",
+          icon: CalendarClock,
+          url: "/Payment Schedule",
+        },
+      ],
+    },
+    {
+      title: "Inquiries",
+      url: "#",
+      icon: LayoutDashboard, // general dashboard icon
+      items: [
+        {
+          title: "Inquiries Dashboard",
+          icon: MessageCircleQuestion, // inquiry/question type
+          url: "/Inquiries-Dashboard",
+        },
+        {
           title: "ICC HUB Inquiries",
-          url: "#",
+          icon: MessageCircleQuestion, // inquiry/question type
+          url: "/ICC-HUB-Inquiries",
         },
         {
           title: "RNS Inquiries Dashboard",
-          url: "#",
+          icon: Network, // network or communication style icon
+          url: "/RNS-Inquiries-Dashboard",
         },
         {
           title: "Edvice Mahakumbh Dashboard",
-          url: "#",
+          icon: BookOpenCheck, // educational + status themed
+          url: "/Edvice-Mahakumbh-Dashboard",
         },
         {
           title: "TIPSG TTRE Inquiries Dashboard",
-          url: "#",
+          icon: Users, // group/team focused icon
+          url: "/TIPSG-TTRE-Inquiries-Dashboard",
         },
       ],
     },
-    {
-      title: "Models",
-      url: "#",
-      icon: Bot,
-      items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
-      ],
-    },
+
   ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
-    },
-  ],
+ 
 }
 
 export function AppSidebar({ ...props }) {
-    const { toggleSidebar } = useSidebar();
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
         <TeamSwitcher teams={data.teams} />
-        {/* Close Button (Only for Small Screens) */}
-        <button
-              onClick={() => toggleSidebar(false)}
-              className="block sm:hidden p-2 z-50 h-10 w-10 rounded-lg"
-            >
-              <X className="w-6 h-6" />
-            </button>
+      
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />

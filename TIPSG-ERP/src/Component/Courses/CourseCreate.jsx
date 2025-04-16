@@ -48,7 +48,9 @@ const CourseCreate = () => {
 
     const onSubmit = (data) => {
         console.log("Submitted Data:", data);
-        toast.success("Course added successfully!");
+        toast.success("Course added successfully!",{
+            duration: 2000,
+        });
         reset({
             courseName: '',
             coursePrice: '',
@@ -61,7 +63,9 @@ const CourseCreate = () => {
         }, 100);
     };
     const onError = (errors) => {
-        toast.error("Please fill in all required fields.");
+        toast.error("Please fill in all required fields.",{
+            duration: 2000,
+        });
     };
     const goBack = () => {
         window.history.back();
@@ -73,23 +77,23 @@ const CourseCreate = () => {
                 <AppSidebar />
                 <SidebarInset>
                     <Header />
-                    <main className="flex-1 p-4 sm:p-6 md:p-8" style={{ backgroundColor: "#faf4f0" }}>
+                    <main className="flex-1 p-4 sm:p-6 md:p-8" >
                         <div className="mb-6 flex items-center justify-between">
                             <Button
                                 onClick={goBack}
                                 variant="outline"
-                                className="border-[#E8B18F] text-[#DE6845] hover:bg-[#DE6845] hover:text-white transition"
+                                className="border-blue-500 dark:text-white hover:bg-blue-500 hover:text-white transition"
                             >
                                 <ArrowLeft className="mr-2" />
                                 Back Courses
                             </Button>
-                            <h2 className="text-3xl font-bold text-[#111111] font-sans">
-                                Add <span className="text-[#DE6845]">Course</span>
+                            <h2 className="text-3xl font-bold font-sans">
+                                Add <span className="text-blue-500">Course</span>
                             </h2>
                         </div>
 
                         <form onSubmit={handleSubmit(onSubmit,onError)}>
-                            <div className="bg-white border border-[#E8B18F] rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
+                            <div className="border border-gray rounded-2xl shadow-lg p-6 sm:p-8 space-y-6">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
                                     {/* Course Name */}
@@ -98,7 +102,7 @@ const CourseCreate = () => {
                                         <input
                                             type="text"
                                             {...register("courseName")}
-                                            className="w-full border border-[#E8B18F] bg-[#FDF4EC] text-[#111111] p-2 rounded-md"
+                                            className="w-full border border-blue-500 dark:bg-gray-900 p-2 rounded-md"
                                             placeholder="Enter course name"
                                         />
                                         {errors.courseName && <p className="text-red-500 text-sm mt-1">{errors.courseName.message}</p>}
@@ -110,7 +114,7 @@ const CourseCreate = () => {
                                         <input
                                             type="number"
                                             {...register("coursePrice")}
-                                            className="w-full border border-[#E8B18F] bg-[#FDF4EC] text-[#111111] p-2 rounded-md"
+                                            className="w-full border border-blue-500 dark:bg-gray-900  p-2 rounded-md"
                                             placeholder="Enter course price"
                                         />
                                         {errors.coursePrice && <p className="text-red-500 text-sm mt-1">{errors.coursePrice.message}</p>}
@@ -124,7 +128,7 @@ const CourseCreate = () => {
                                             name="status"
                                             render={({ field }) => (
                                                 <Select onValueChange={field.onChange} value={field.value ?? undefined}>
-                                                    <SelectTrigger className="w-full border border-[#E8B18F] bg-[#FDF4EC] text-[#111111] p-2 rounded-md">
+                                                    <SelectTrigger className="w-full border border-blue-500 dark:bg-gray-900 p-2 rounded-md">
                                                         <SelectValue placeholder="Select status" />
                                                     </SelectTrigger>
                                                     <SelectContent>
@@ -145,7 +149,7 @@ const CourseCreate = () => {
                                             name="type"
                                             render={({ field }) => (
                                                 <Select onValueChange={field.onChange} value={field.value ?? undefined}>
-                                                    <SelectTrigger className="w-full border border-[#E8B18F] bg-[#FDF4EC] text-[#111111] p-2 rounded-md">
+                                                    <SelectTrigger className="w-full border border-blue-500 dark:bg-gray-900 p-2 rounded-md">
                                                         <SelectValue placeholder="Select type" />
                                                     </SelectTrigger>
                                                     <SelectContent>
@@ -166,7 +170,7 @@ const CourseCreate = () => {
                                             name="duration"
                                             render={({ field }) => (
                                                 <Select onValueChange={field.onChange} value={field.value ?? undefined}>
-                                                    <SelectTrigger className="w-full border border-[#E8B18F] bg-[#FDF4EC] text-[#111111] p-2 rounded-md">
+                                                    <SelectTrigger className="w-full border border-blue-500 dark:bg-gray-900  p-2 rounded-md">
                                                         <SelectValue placeholder="Select duration" />
                                                     </SelectTrigger>
                                                     <SelectContent>
@@ -189,7 +193,7 @@ const CourseCreate = () => {
                                 <div className="flex justify-end pt-4">
                                     <Button
                                         type="submit"
-                                        className="bg-[#DE6845] hover:bg-[#C24E2E] text-white shadow-md transition px-9"
+                                        className="bg-blue-500 hover:bg-blue-600 text-white shadow-md transition px-9"
                                     >
                                         Submit
                                     </Button>

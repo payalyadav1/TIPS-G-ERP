@@ -57,14 +57,14 @@ const Courses = () => {
     //     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
     // };
 
-    
+
     return (
         <SidebarProvider style={{ "--sidebar-width": "15rem" }}>
             <AppSidebar />
             <SidebarInset>
                 <Header />
-                <main className="flex-1 overflow-auto bg-[#faf4f0]" >
-                    <div className="flex flex-1 flex-col gap-4 pt-0 bg-white">
+                <main className="flex-1 overflow-auto" >
+                    <div className="flex flex-1 flex-col gap-4 pt-0">
                         <div className="grid shadow-md shadow-blue-300/30">
                             <Disclosure as="nav" className="shadow">
                                 <div className="px-4 lg:px-8">
@@ -74,7 +74,7 @@ const Courses = () => {
                                                 onClick={() => {
                                                     navigate("/Courses-Form")
                                                 }}
-                                                variant="outline" className=" w-full sm:w-auto rounded-md px-4 py-2 text-sm font-medium border-[#DE6845] text-[#DE6845] hover:bg-[#DE6845] hover:text-white">
+                                                variant="outline" className=" w-full sm:w-auto rounded-md px-4 py-2 text-sm font-medium border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white">
                                                 Create Courses
                                             </Button>
 
@@ -87,17 +87,26 @@ const Courses = () => {
 
                     <div className="mt-6" >
                         <div className="mt-6 px-2 sm:px-4 md:px-6 lg:px-8">
-                            <div className="border border-[#E8B18F] rounded-2xl overflow-hidden bg-white">
+                            <div className="border border-gray-200 rounded-md overflow-hidden p-2">
+                            <div className="flex items-center justify-between px-2 py-2">
+                                            <p className="font-bold text-gray-600 text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px]">
+                                                Showing entries : {currentCourses.length}
+                                            </p>
+                                        </div>
                                 <Table className="w-full table-fixed text-[14px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px] ">
+                                    
                                     <TableHeader>
+                                        
+
                                         <TableRow>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">ID</TableHead>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Course Name</TableHead>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Duration</TableHead>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Course Price</TableHead>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Type</TableHead>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Status</TableHead>
-                                            <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Action</TableHead>
+
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">ID</TableHead>
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Course Name</TableHead>
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Duration</TableHead>
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Course Price</TableHead>
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Type</TableHead>
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Status</TableHead>
+                                            <TableHead className="font-semibold  text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">Action</TableHead>
                                         </TableRow>
                                     </TableHeader>
 
@@ -115,7 +124,7 @@ const Courses = () => {
                                                         <DropdownMenuTrigger asChild>
                                                             <Button
                                                                 size="icon"
-                                                                className="w-6 h-6 sm:w-5 sm:h-5 md:w-6 md:h-6 p-0 color"
+                                                                className="w-6 h-6 sm:w-5 sm:h-5 md:w-6 md:h-6 p-0 bg-blue-500 hover:bg-blue-600 text-white"
                                                             >
                                                                 <EllipsisVertical className="w-4 h-4 sm:w-3 sm:h-3 md:w-4 md:h-4" />
                                                             </Button>
@@ -156,9 +165,11 @@ const Courses = () => {
                                             <div className="flex justify-center">
                                                 <Button
                                                     onClick={() => {
-                                                        toast.success("Course deleted successfully!");
+                                                        toast.success("Course deleted successfully!", {
+                                                            duration: 2000,
+                                                        });
                                                         setDelete(false);
-                                                       
+
                                                     }}
                                                     type="button"
                                                     className="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700"
@@ -175,7 +186,7 @@ const Courses = () => {
                                                     <PaginationContent>
                                                         <PaginationItem>
                                                             <PaginationPrevious
-                                                                className="bg-gray-200 hover:bg-gray-300"
+                                                                className="bg-gray-200 hover:bg-gray-300 me-5 dark:bg-gray-700 dark:hover:bg-gray-800"
                                                                 href="#"
                                                                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                                                             />
@@ -186,9 +197,9 @@ const Courses = () => {
                                                                 <PaginationLink
                                                                     href="#"
                                                                     onClick={() => setCurrentPage(i + 1)}
-                                                                    className={`px-3 py-1 sm:px-4 sm:py-2 text-xs sm:text-sm rounded-md hover:bg-gray-200 ${currentPage === i + 1
-                                                                        ? "color2"
-                                                                        : "color3"
+                                                                    className={`px-3 py-1 sm:px-4 sm:py-2 text-xs sm:text-sm rounded-md hover:bg-gray-200  ${currentPage === i + 1
+                                                                        ? "bg-blue-500 hover:bg-blue-600 text-white hover:text-white"
+                                                                        : "bg-blue-500 hover:bg-blue-600 "
                                                                         }`}
                                                                 >
                                                                     {i + 1}
@@ -198,7 +209,7 @@ const Courses = () => {
 
                                                         <PaginationItem>
                                                             <PaginationNext
-                                                                className="bg-gray-200 hover:bg-gray-300"
+                                                                className="bg-gray-200 hover:bg-gray-300 ms-5 dark:bg-gray-700 dark:hover:bg-gray-800"
 
                                                                 href="#"
                                                                 onClick={() =>

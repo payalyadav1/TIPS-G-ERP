@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
 import Login from './Component/Login/Login'
-import logo from '../public/images-removebg-preview (1).png'
+import logo from '../public/Logo.png'
 import { Sidebar } from './components/ui/sidebar'
 import Header from './Component/Header/Header'
 import Page from './Component/Header/Page';
@@ -42,32 +42,34 @@ function App() {
   }
   return (
     <>
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
   <BrowserRouter>
   <Routes>
     <Route path='/' element={<Login/>}/>
-    {/* <Route path='/side' element={<Sidebar/>}/> */}
+    <Route path='/side' element={<Sidebar/>}/>
     <Route path='/page' element={<Page/>}/>
-    <Route path='/Courses' element={<Courses/>}/>
+    <Route path='/Course-List' element={<Courses/>}/>
     <Route path='/Courses-Form' element={<CourseCreate/>}/>
     <Route path='/Invoice' element={<Invoice_list/>}/>
     <Route path='/Ad' element={<AdmissionList/>}/>
     <Route path='/profile' element={<View_profile/>}/>
   </Routes>
   </BrowserRouter>
-      <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-
+  </ThemeProvider>
+      {/* <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme"> */}
+{/* 
         <BrowserRouter>
           <Routes>
             <Route path='/' element={<Login />} />
-            {/* <Route path='/side' element={<Sidebar/>}/> */}
+            <Route path='/side' element={<Sidebar/>}/>
             <Route path='/page' element={<Page />} />
             <Route path='/Courses' element={<Courses />} />
             <Route path='/Invoice' element={<Invoice_list />} />
             <Route path='/Create_Invoice' element={<Create_invoice />} />
 
           </Routes>
-        </BrowserRouter>
-      </ThemeProvider>
+        </BrowserRouter> */}
+      {/* </ThemeProvider> */}
     </>
   )
 }
