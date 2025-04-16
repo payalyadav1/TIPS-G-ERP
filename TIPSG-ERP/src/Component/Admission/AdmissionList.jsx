@@ -25,6 +25,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from "../../components/ui/popover";
+import { useNavigate } from 'react-router-dom'
 
 
 
@@ -58,6 +59,8 @@ const AdmissionList = () => {
         setSelectedCenter("");
 
     }
+
+    const navigate = useNavigate();
 
     return (
         <div>
@@ -232,7 +235,7 @@ const AdmissionList = () => {
                                                             ⋮
                                                         </DropdownMenuTrigger>
                                                         <DropdownMenuContent>
-                                                            <DropdownMenuItem>view profile</DropdownMenuItem>
+                                                            <DropdownMenuItem onClick={() => navigate("/profile")}>view profile</DropdownMenuItem>
                                                             <DropdownMenuItem>Edit</DropdownMenuItem>
                                                             <DropdownMenuItem>Create Invoice</DropdownMenuItem>
                                                             <DropdownMenuItem>payment-schedule</DropdownMenuItem>

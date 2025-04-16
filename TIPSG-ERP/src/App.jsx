@@ -7,6 +7,7 @@ import { Sidebar } from './components/ui/sidebar'
 import Header from './Component/Header/Header'
 import Page from './Component/Header/Page';
 import AdmissionList from './Component/Admission/AdmissionList';
+import View_profile from './Component/Admission/Action/View_profile';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -45,6 +46,7 @@ function App() {
     <Route path='/header' element={<Header/>}/>
     <Route path='/page' element={<Page/>}/>
     <Route path='/Ad' element={<AdmissionList/>}/>
+    <Route path='/profile' element={<View_profile/>}/>
   </Routes>
   </BrowserRouter>
     </>
