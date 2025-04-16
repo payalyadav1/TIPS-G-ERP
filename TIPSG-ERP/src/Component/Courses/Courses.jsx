@@ -15,9 +15,12 @@ import {
     TableRow,
 } from "../../components/ui/table"
 import { EllipsisVertical } from 'lucide-react'
+import { toast } from "sonner";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '../../components/ui/pagination'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../../components/ui/dropdown-menu'
 import './course.css'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../components/ui/dialog'
 const Coursess = [
     { CourseName: "React Native", CourseTime: "3 years", CourseAmount: "25000", CourseType: "Non-Degree", CourseStatus: "Active" },
     { CourseName: "Flutter", CourseTime: "3 years", CourseAmount: "20000", CourseType: "Non-Degree", CourseStatus: "Inactive" },
@@ -31,24 +34,7 @@ const Coursess = [
     { CourseName: "MongoDB", CourseTime: "3 years", CourseAmount: "15000", CourseType: "Certificate", CourseStatus: "Inactive" },
     { CourseName: "Kotlin", CourseTime: "3 years", CourseAmount: "20000", CourseType: "Non-Degree", CourseStatus: "Active" },
     { CourseName: "C++", CourseTime: "3 years", CourseAmount: "19000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "Swift", CourseTime: "3 years", CourseAmount: "21000", CourseType: "Certificate", CourseStatus: "Inactive" },
-    { CourseName: "Go", CourseTime: "3 years", CourseAmount: "22000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "SQL", CourseTime: "3 years", CourseAmount: "17000", CourseType: "Certificate", CourseStatus: "Active" },
-    { CourseName: "Ruby on Rails", CourseTime: "3 years", CourseAmount: "25000", CourseType: "Non-Degree", CourseStatus: "Inactive" },
-    { CourseName: "Laravel", CourseTime: "3 years", CourseAmount: "23000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "PHP", CourseTime: "3 years", CourseAmount: "18000", CourseType: "Certificate", CourseStatus: "Inactive" },
-    { CourseName: "HTML/CSS", CourseTime: "3 years", CourseAmount: "15000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "TypeScript", CourseTime: "3 years", CourseAmount: "20000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "Next.js", CourseTime: "3 years", CourseAmount: "26000", CourseType: "Certificate", CourseStatus: "Active" },
-    { CourseName: "Nuxt.js", CourseTime: "3 years", CourseAmount: "24000", CourseType: "Non-Degree", CourseStatus: "Inactive" },
-    { CourseName: "Svelte", CourseTime: "3 years", CourseAmount: "20000", CourseType: "Certificate", CourseStatus: "Active" },
-    { CourseName: "Tailwind CSS", CourseTime: "3 years", CourseAmount: "15000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "Bootstrap", CourseTime: "3 years", CourseAmount: "16000", CourseType: "Non-Degree", CourseStatus: "Inactive" },
-    { CourseName: "Figma", CourseTime: "3 years", CourseAmount: "14000", CourseType: "Certificate", CourseStatus: "Active" },
-    { CourseName: "UI/UX Design", CourseTime: "3 years", CourseAmount: "22000", CourseType: "Certificate", CourseStatus: "Active" },
-    { CourseName: "GraphQL", CourseTime: "3 years", CourseAmount: "21000", CourseType: "Certificate", CourseStatus: "Inactive" },
-    { CourseName: "Firebase", CourseTime: "3 years", CourseAmount: "23000", CourseType: "Non-Degree", CourseStatus: "Active" },
-    { CourseName: "Redux", CourseTime: "3 years", CourseAmount: "20000", CourseType: "Non-Degree", CourseStatus: "Active" },
+
 ];
 
 
@@ -60,6 +46,8 @@ const Courses = () => {
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentCourses = Coursess.slice(indexOfFirstItem, indexOfLastItem);
+    const navigate = useNavigate()
+    const [DeleteCourse, setDelete] = useState(false)
 
     const handlePrev = () => {
         if (currentPage > 1) setCurrentPage(currentPage - 1);
@@ -69,6 +57,7 @@ const Courses = () => {
         if (currentPage < totalPages) setCurrentPage(currentPage + 1);
     };
 
+    
     return (
         <SidebarProvider style={{ "--sidebar-width": "15rem" }}>
             <AppSidebar />
@@ -81,21 +70,25 @@ const Courses = () => {
                                 <div className="px-4 lg:px-8">
                                     <div className="flex justify-between h-16 items-center w-full">
                                         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center px-2 sm:px-4 md:px-6 lg:px-8 py-4">
-                                            <Button variant="outline" className=" w-full sm:w-auto rounded-md px-4 py-2 text-sm font-medium border-[#DE6845] text-[#DE6845] hover:bg-[#DE6845] hover:text-white">
+                                            <Button
+                                                onClick={() => {
+                                                    navigate("/Courses-Form")
+                                                }}
+                                                variant="outline" className=" w-full sm:w-auto rounded-md px-4 py-2 text-sm font-medium border-[#DE6845] text-[#DE6845] hover:bg-[#DE6845] hover:text-white">
                                                 Create Courses
                                             </Button>
 
                                         </div>
                                     </div>
                                 </div>
-                            </Disclosure> 
+                            </Disclosure>
                         </div>
                     </div>
 
                     <div className="mt-6" >
                         <div className="mt-6 px-2 sm:px-4 md:px-6 lg:px-8">
-                            <div className="rounded-md border border-gray-200 overflow-hidden bg-white">
-                            <Table className="w-full table-fixed text-[14px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px] ">
+                            <div className="border border-[#E8B18F] rounded-2xl overflow-hidden bg-white">
+                                <Table className="w-full table-fixed text-[14px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px] ">
                                     <TableHeader>
                                         <TableRow>
                                             <TableHead className="font-semibold text-black text-[10px] sm:text-[12px] md:text-[13px] lg:text-[14px] xl:text-[15px]">ID</TableHead>
@@ -124,7 +117,7 @@ const Courses = () => {
                                                                 size="icon"
                                                                 className="w-6 h-6 sm:w-5 sm:h-5 md:w-6 md:h-6 p-0 color"
                                                             >
-                                                                <EllipsisVertical className="w-4 h-4 sm:w-3 sm:h-3 md:w-4 md:h-4"  />
+                                                                <EllipsisVertical className="w-4 h-4 sm:w-3 sm:h-3 md:w-4 md:h-4" />
                                                             </Button>
                                                         </DropdownMenuTrigger>
                                                         <DropdownMenuContent className="w-32">
@@ -132,7 +125,7 @@ const Courses = () => {
                                                                 Edit
                                                             </DropdownMenuItem>
                                                             <DropdownMenuItem
-                                                                onClick={() => console.log("Delete clicked")}
+                                                                onClick={() => setDelete(true)}
                                                                 className="text-red-500 focus:text-red-600"
                                                             >
                                                                 Delete
@@ -143,7 +136,38 @@ const Courses = () => {
                                             </TableRow>
                                         ))}
                                     </TableBody>
+                                    {/* //Delete data */}
+                                    <Dialog open={DeleteCourse} onOpenChange={setDelete}>
+                                        <DialogContent
+                                            onPointerDownOutside={(e) => e.preventDefault()}
+                                            onEscapeKeyDown={(e) => e.preventDefault()}
+                                            className="sm:max-w-[425px] shadow-lg p-6 rounded-lg"
+                                        >
+                                            <DialogHeader>
+                                                <DialogTitle className="text-center text-[29px]">
+                                                    Delete Course
+                                                </DialogTitle>
+                                                <DialogDescription className="text-center text-md">
+                                                    Are you sure you want to delete this course?
+                                                </DialogDescription>
+                                            </DialogHeader>
 
+                                            <hr className="mt-5" />
+                                            <div className="flex justify-center">
+                                                <Button
+                                                    onClick={() => {
+                                                        toast.success("Course deleted successfully!");
+                                                        setDelete(false);
+                                                       
+                                                    }}
+                                                    type="button"
+                                                    className="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700"
+                                                >
+                                                    Delete Course
+                                                </Button>
+                                            </div>
+                                        </DialogContent>
+                                    </Dialog>
                                     <TableFooter >
                                         <TableRow >
                                             <TableCell className="pt-5" colSpan={7}>
@@ -175,7 +199,7 @@ const Courses = () => {
                                                         <PaginationItem>
                                                             <PaginationNext
                                                                 className="bg-gray-200 hover:bg-gray-300"
-                                                                
+
                                                                 href="#"
                                                                 onClick={() =>
                                                                     setCurrentPage(Math.min(totalPages, currentPage + 1))
