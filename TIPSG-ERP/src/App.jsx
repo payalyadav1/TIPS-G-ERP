@@ -11,6 +11,8 @@ import Invoice_list from './Component/Invoice_work/Invoice_list';
 import CourseCreate from './Component/Courses/CourseCreate';
 import { ThemeProvider } from './components/ui/Theme-provider';
 import Create_invoice from './Component/Invoice_work/Create_invoice';
+import AdmissionList from './Component/Admission/AdmissionList';
+import View_profile from './Component/Admission/Action/View_profile';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -48,6 +50,8 @@ function App() {
     <Route path='/Courses' element={<Courses/>}/>
     <Route path='/Courses-Form' element={<CourseCreate/>}/>
     <Route path='/Invoice' element={<Invoice_list/>}/>
+    <Route path='/Ad' element={<AdmissionList/>}/>
+    <Route path='/profile' element={<View_profile/>}/>
   </Routes>
   </BrowserRouter>
       <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
