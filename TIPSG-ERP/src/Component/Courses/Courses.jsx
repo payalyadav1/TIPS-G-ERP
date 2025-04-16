@@ -61,13 +61,13 @@ const Courses = () => {
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
     const currentCourses = Coursess.slice(indexOfFirstItem, indexOfLastItem);
 
-    const handlePrev = () => {
-        if (currentPage > 1) setCurrentPage(currentPage - 1);
-    };
+    // const handlePrev = () => {
+    //     if (currentPage > 1) setCurrentPage(currentPage - 1);
+    // };
 
-    const handleNext = () => {
-        if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-    };
+    // const handleNext = () => {
+    //     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    // };
 
     return (
         <SidebarProvider style={{ "--sidebar-width": "15rem" }}>
