@@ -5,6 +5,7 @@ import Login from './Component/Login/Login'
 import logo from '../public/images-removebg-preview (1).png'
 import { Sidebar } from './components/ui/sidebar'
 import Header from './Component/Header/Header'
+import Page from './Component/Header/Page';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -41,6 +42,7 @@ function App() {
    
     {/* <Route path='/side' element={<Sidebar/>}/> */}
     <Route path='/header' element={<Header/>}/>
+    <Route path='/page' element={<Page/>}/>
   </Routes>
   </BrowserRouter>
     </>
