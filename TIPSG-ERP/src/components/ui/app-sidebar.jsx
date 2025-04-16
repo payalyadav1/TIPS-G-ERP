@@ -54,21 +54,25 @@ const data = {
   ],
   navMain: [
     {
-      title: "Playground",
+      title: "Inquiries Dashboard",
       url: "#",
       icon: SquareTerminal,
       isActive: true,
       items: [
         {
-          title: "History",
+          title: "ICC HUB Inquiries",
           url: "#",
         },
         {
-          title: "Starred",
+          title: "RNS Inquiries Dashboard",
           url: "#",
         },
         {
-          title: "Settings",
+          title: "Edvice Mahakumbh Dashboard",
+          url: "#",
+        },
+        {
+          title: "TIPSG TTRE Inquiries Dashboard",
           url: "#",
         },
       ],

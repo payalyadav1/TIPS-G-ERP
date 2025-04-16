@@ -7,6 +7,7 @@ import { Sidebar } from './components/ui/sidebar'
 import Header from './Component/Header/Header'
 import Page from './Component/Header/Page';
 import Courses from './Component/Courses/Courses';
+import Invoice_list from './Component/Invoice_work/Invoice_list';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -42,6 +43,7 @@ function App() {
     {/* <Route path='/side' element={<Sidebar/>}/> */}
     <Route path='/page' element={<Page/>}/>
     <Route path='/Courses' element={<Courses/>}/>
+    <Route path='/Invoice' element={<Invoice_list/>}/>
   </Routes>
   </BrowserRouter>
     </>
