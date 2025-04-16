@@ -1,0 +1,10 @@
+.color{
+    background-color: #DE6845;
+}
+.color:hover{
+    background-color: #DE6845;
+}
+.color2{
+    background-color: #DE6845;
+    color: white;
+}

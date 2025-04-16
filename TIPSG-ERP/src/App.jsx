@@ -6,6 +6,7 @@ import logo from '../public/images-removebg-preview (1).png'
 import { Sidebar } from './components/ui/sidebar'
 import Header from './Component/Header/Header'
 import Page from './Component/Header/Page';
+import Courses from './Component/Courses/Courses';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -37,12 +38,10 @@ function App() {
     <>
   <BrowserRouter>
   <Routes>
-  
     <Route path='/' element={<Login/>}/>
-   
     {/* <Route path='/side' element={<Sidebar/>}/> */}
-    <Route path='/header' element={<Header/>}/>
     <Route path='/page' element={<Page/>}/>
+    <Route path='/Courses' element={<Courses/>}/>
   </Routes>
   </BrowserRouter>
     </>
