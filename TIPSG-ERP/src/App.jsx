@@ -13,6 +13,7 @@ import { ThemeProvider } from './components/ui/Theme-provider';
 import Create_invoice from './Component/Invoice_work/Create_invoice';
 import AdmissionList from './Component/Admission/AdmissionList';
 import View_profile from './Component/Admission/Action/View_profile';
+import CollectionDashboard from './Component/Dashboard/Dashboard';
 function App() {
   const [loading, setLoading] = useState(true);
 
@@ -53,6 +54,7 @@ function App() {
     <Route path='/Invoice' element={<Invoice_list/>}/>
     <Route path='/Ad' element={<AdmissionList/>}/>
     <Route path='/profile' element={<View_profile/>}/>
+    <Route path='/CollectionDashboard' element={<CollectionDashboard/>}/>
   </Routes>
   </BrowserRouter>
   </ThemeProvider>
