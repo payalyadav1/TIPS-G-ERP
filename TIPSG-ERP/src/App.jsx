@@ -54,24 +54,11 @@ function App() {
     <Route path='/Invoice' element={<Invoice_list/>}/>
     <Route path='/Ad' element={<AdmissionList/>}/>
     <Route path='/profile' element={<View_profile/>}/>
-    <Route path='/CollectionDashboard' element={<CollectionDashboard/>}/>
+    <Route path='/dashboard' element={<CollectionDashboard/>}/>
+      <Route path='/Create_Invoice' element={<Create_invoice />} />
   </Routes>
   </BrowserRouter>
   </ThemeProvider>
-      {/* <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme"> */}
-{/* 
-        <BrowserRouter>
-          <Routes>
-            <Route path='/' element={<Login />} />
-            <Route path='/side' element={<Sidebar/>}/>
-            <Route path='/page' element={<Page />} />
-            <Route path='/Courses' element={<Courses />} />
-            <Route path='/Invoice' element={<Invoice_list />} />
-            <Route path='/Create_Invoice' element={<Create_invoice />} />
-
-          </Routes>
-        </BrowserRouter> */}
-      {/* </ThemeProvider> */}
     </>
   )
 }
