@@ -5,8 +5,6 @@ const ThemeProviderContext = createContext({
   setTheme: () => null,
 })
 
-
-
 export function ThemeProvider({
   children,
   defaultTheme = "system",
@@ -21,6 +19,8 @@ export function ThemeProvider({
     return defaultTheme
   })
 
+
+  
   useEffect(() => {
     const root = window.document.documentElement
     root.classList.remove("light", "dark")
