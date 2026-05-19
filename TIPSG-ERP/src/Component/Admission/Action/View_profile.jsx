@@ -19,7 +19,7 @@ const View_profile = () => {
                 <AppSidebar />
                 <SidebarInset>
                     <Header />
-        <div className="grid grid-cols-1 md:grid-cols-4 min-h-screen bg-gray-50">
+        <div className="grid grid-cols-1 md:grid-cols-4 min-h-screen ">
         <Card className="col-span-1 p-4 rounded-none border-r min-h-screen">
   <CardContent className="flex flex-col items-center gap-4">
     <Avatar className="w-24 h-24">

@@ -52,7 +52,7 @@ function App() {
     <Route path='/Course-List' element={<Courses/>}/>
     <Route path='/Courses-Form' element={<CourseCreate/>}/>
     <Route path='/Invoice' element={<Invoice_list/>}/>
-    <Route path='/Ad' element={<AdmissionList/>}/>
+    <Route path='/admission' element={<AdmissionList/>}/>
     <Route path='/profile' element={<View_profile/>}/>
     <Route path='/dashboard' element={<CollectionDashboard/>}/>
       <Route path='/Create_Invoice' element={<Create_invoice />} />

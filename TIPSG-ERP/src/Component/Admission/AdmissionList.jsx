@@ -68,17 +68,17 @@ const AdmissionList = () => {
                 <AppSidebar />
                 <SidebarInset>
                     <Header />
-                    <main className="flex-1 p-4 sm:p-6 md:p-8" style={{ backgroundColor: "#faf4f0" }}>
+                    <main className="flex-1 p-4 sm:p-6 md:p-8" >
                         <div className="mb-6">
                             <h2 className="text-3xl font-bold text-[#111111] font-sans">
-                                Filter <span className="text-[#DE6845]">Admission List</span>
+                                Filter <span className="text-[#1F51FF]">Admission List</span>
                             </h2>
                             <p className="text-sm text-[#5F5F5F] mt-1">
                                 Choose filters below to search invoice records
                             </p>
                         </div>
 
-                        <div className="bg-white border border-[#E8B18F] rounded-2xl shadow-md p-6 sm:p-8 space-y-6">
+                        <div className="bg-white border border-[#4BCBEB] rounded-2xl shadow-md p-6 sm:p-8 space-y-6">
                             {/* Filter Inputs */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {/* Start Date */}
@@ -89,11 +89,11 @@ const AdmissionList = () => {
                                             <Button
                                                 variant="outline"
                                                 className={cn(
-                                                    "w-full justify-start text-left font-medium border-[#E8B18F] bg-[#FDF4EC] text-[#111111]",
+                                                    "w-full border justify-start border-[#4BCBEB] bg-[#F1FCFF] text-[#111111] p-2 rounded-md focus:outline-none focus:ring-2  transition",
                                                     !startDate && "text-muted-foreground"
                                                 )}
                                             >
-                                                <CalendarIcon className="mr-2 h-4 w-4 text-[#DE6845]" />
+                                                <CalendarIcon className="mr-2 h-4 w-4 text-[#4BCBEB]" />
                                                 {startDate ? format(startDate, "dd-MM-yyyy") : <span>Select date</span>}
                                             </Button>
                                         </PopoverTrigger>
@@ -116,11 +116,11 @@ const AdmissionList = () => {
                                             <Button
                                                 variant="outline"
                                                 className={cn(
-                                                    "w-full justify-start text-left font-medium border-[#E8B18F] bg-[#FDF4EC] text-[#111111]",
+                                                    "w-full justify-start border border-[#4BCBEB] bg-[#F1FCFF] text-[#111111] p-2 rounded-md focus:outline-none focus:ring-2  transition",
                                                     !endDate && "text-muted-foreground"
                                                 )}
                                             >
-                                                <CalendarIcon className="mr-2 h-4 w-4 text-[#DE6845]" />
+                                                <CalendarIcon className="mr-2 h-4 w-4 text-[#4BCBEB]" />
                                                 {endDate ? format(endDate, "dd-MM-yyyy") : <span>Select date</span>}
                                             </Button>
                                         </PopoverTrigger>
@@ -141,7 +141,7 @@ const AdmissionList = () => {
                                     <select
                                         value={selectedCenter}
                                         onChange={(e) => setSelectedCenter(e.target.value)}
-                                        className="w-full border border-[#E8B18F] bg-[#FDF4EC] text-[#111111] p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-[#DE6845] transition"
+                                        className="w-full border border-[#4BCBEB] bg-[#F1FCFF] text-[#111111] p-2 rounded-md focus:outline-none focus:ring-2  transition"
                                     >
                                         <option value="">Select Center</option>
                                         <option value="Center1">Center 1</option>
@@ -155,13 +155,13 @@ const AdmissionList = () => {
                                 <Button
                                     onClick={resetFields}
                                     variant="outline"
-                                    className="border-[#DE6845] text-[#DE6845] hover:bg-[#FDF4EC] transition"
+                                    className="border-[#1F51FF]  hover:bg-[#FDF4EC] transition"
                                 >
                                     Search Dates
                                 </Button>
                                 <Button
                                     onClick={resetselect}
-                                    className="bg-[#DE6845] hover:bg-[#C24E2E] text-white shadow-md transition"
+                                    className="bg-[#1F51FF] hover:bg-[#1d4ed8] text-white shadow-md transition"
                                 >
                                     Search Center
                                 </Button>
@@ -169,15 +169,15 @@ const AdmissionList = () => {
                         </div>
 
                         <div className="mb-6 mt-10   ">
-                            <h2 className="text-3xl font-bold text-[#111111] font-sans">
-                                Admission <span className="text-[#DE6845]"> List</span>
+                            <h2 className="text-3xl font-bold  font-sans">
+                                Admission <span className="text-[#1F51FF]"> List</span>
                             </h2>
 
                         </div>
 
 
 
-                        <div className="bg-white border border-[#E8B18F] rounded-2xl shadow-md p-6 sm:p-8 space-y-6 mt-5">
+                        <div className="bg-white border border-[#4BCBEB] rounded-2xl shadow-md p-6 sm:p-8 space-y-6 mt-5">
                             <div className="flex justify-between items-center mb-4">
                                 <p className="text-sm text-gray-700">
                                     Showing <strong>1 to 1</strong> of 1 entries
@@ -187,7 +187,7 @@ const AdmissionList = () => {
                                     <input
                                         type="text"
                                         placeholder="search your Student here"
-                                        className="w-full  border-[#E8B18F] bg-[#FDF4EC]  pl-10 pr-4 py-2 border rounded-md text-sm focus:outline-none  "
+                                        className="w-full  border-[#4BCBEB] bg-[#F1FCFF]  pl-10 pr-4 py-2 border rounded-md text-sm focus:outline-none  "
                                     />
                                 </div>
                             </div>
@@ -195,7 +195,7 @@ const AdmissionList = () => {
                             <div className="overflow-x-auto rounded-md border">
                                 <table className="min-w-full text-sm">
                                     <thead className="bg-white border-b">
-                                        <tr className="text-gray-600 text-left">
+                                        <tr className=" text-left">
                                             <th className="p-3">ID</th>
                                             <th className="p-3">Student ID</th>
                                             <th className="p-3">Full Name</th>
@@ -227,7 +227,7 @@ const AdmissionList = () => {
                                                 </td>
                                                 <td className="p-3">
 
-                                                    <Button className="bg-[#DE6845] h-7 rounded-xl">{student.status}</Button>
+                                                    <Button className="bg-[#1F51FF] hover:bg-[#1d4ed8] h-7 rounded-xl">{student.status}</Button>
                                                 </td>
                                                 <td className="p-3">
                                                     <DropdownMenu>
@@ -250,12 +250,12 @@ const AdmissionList = () => {
                                 </table>
                             </div>
 
-                            <div className="flex justify-end mt-4 text-sm text-gray-600 space-x-6">
-                                <span className="cursor-pointer hover:underline">First</span>
-                                <span className="cursor-pointer hover:underline">Previous</span>
-                                <span className="bg-[#DE6845] hover:bg-[#C24E2E] text-white px-2 py-1 rounded-full">1</span>
-                                <span className="cursor-pointer hover:underline">Next</span>
-                                <span className="cursor-pointer hover:underline">Last</span>
+                            <div className="flex justify-end mt-4 text-sm space-x-6">
+                                <span className="cursor-pointer hover:underline text-[#1d4ed8]">First</span>
+                                <span className="cursor-pointer hover:underline text-[#1d4ed8]">Previous</span>
+                                <span className="bg-[#1F51FF] hover:bg-[#1d4ed8] text-white px-2 py-1 rounded-full">1</span>
+                                <span className="cursor-pointer hover:underline text-[#1d4ed8]">Next</span>
+                                <span className="cursor-pointer hover:underline text-[#1d4ed8]">Last</span>
                             </div>
                         </div>
                     </main>
