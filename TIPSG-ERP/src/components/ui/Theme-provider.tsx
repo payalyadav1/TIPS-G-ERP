@@ -15,6 +15,7 @@ export function ThemeProvider({
     if (typeof window !== "undefined") {
       return localStorage.getItem(storageKey) || defaultTheme
     }
+    
     return defaultTheme
   })
 
